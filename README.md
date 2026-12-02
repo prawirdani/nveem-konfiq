@@ -1,10 +1,49 @@
-f**k vscode
+# nvim
 
-Requirements:
-- [Neovim](https://neovim.io/) 0.11+
-- [ripgrep](https://github.com/BurntSushi/ripgrep)
-- [node](https://nodejs.org/en)
-- [python](https://www.python.org/)
-- [git](https://git-scm.com/), `make`, `unzip` (plugin builds)
+Personal Neovim config. f**k vscode.
 
-Plugins and LSP/formatter binaries are managed by [lazy.nvim](https://github.com/folke/lazy.nvim) and [mason.nvim](https://github.com/williamboman/mason.nvim).
+## Requirements
+
+- Neovim ≥ 0.11 (`vim.lsp.config`, `vim.lsp.enable`)
+- `git`, `curl`, `unzip` — plugin clone, tree-sitter parsers, Mason
+- `make` + C compiler — builds `telescope-fzf-native`
+- `ripgrep` — Telescope search
+- `node` + `npm` — `tsc`, `vtsls`, `pyright`, `biome`, markdown preview build
+- `python3` — Python tooling
+- `xclip` — clipboard on X11. On Wayland or macOS, edit `vim.g.clipboard` in `init.lua` (`wl-copy`, `pbcopy`)
+- A Nerd Font, for icons
+- `tmux` (optional) — split navigation keys
+
+```sh
+# Debian/Ubuntu
+sudo apt install neovim git curl unzip make gcc ripgrep nodejs npm python3 xclip
+# Arch
+sudo pacman -S neovim git curl unzip base-devel ripgrep nodejs npm python xclip
+# Fedora
+sudo dnf install neovim git curl unzip make gcc ripgrep nodejs npm python3 xclip
+# macOS
+brew install neovim git curl ripgrep node python xclip
+```
+
+## Install
+
+```sh
+mv ~/.config/nvim ~/.config/nvim.bak 2>/dev/null
+git clone https://github.com/Prawirdani/nveem-konfiq ~/.config/nvim
+nvim
+```
+
+First launch installs everything and can take several minutes:
+
+1. `lazy.nvim` clones plugins (versions pinned in `lazy-lock.json`).
+2. `nvim-treesitter` compiles the configured parsers.
+3. `mason` installs LSP servers and formatters: `tsc`, `vtsls`, `tailwindcss`, `gopls`, `lua_ls`, `pyright`, `ruff`, `biome`, `clangd`, `dockerls`, `docker_language_server`, `docker_compose_language_service`, `emmet_language_server`, `bashls`, plus `stylua`, `gofumpt`, `golines`, `clang-format`, `prettier`, `sql-formatter`, `nginx-config-formatter`.
+
+Restart Neovim when `:Lazy` and `:Mason` show no pending work.
+
+## Usage notes
+
+- `vtsls` and `tailwindcss` do not auto-start. Run `:LspStart vtsls` or `:LspStart tailwindcss`.
+- Do not run `tsc` and `vtsls` on the same buffer.
+- `:TsProjectDiagnostics` pulls errors for the whole TS project so neo-tree shows them without opening files.
+- Health check: `:checkhealth`. Plugin and tool managers: `:Lazy`, `:Mason`.
