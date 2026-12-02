@@ -1,0 +1,7 @@
+{
+	"sleep inline": {
+		"prefix": "sl",
+		"body": "await new Promise((resolve) => setTimeout(resolve, ${1:ms}));",
+		"description": "Inline sleep: await new Promise with setTimeout"
+	}
+}
