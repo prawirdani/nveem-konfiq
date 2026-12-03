@@ -4,7 +4,8 @@ Personal Neovim config. f**k vscode.
 
 ## Requirements
 
-- Neovim ≥ 0.11 (`vim.lsp.config`, `vim.lsp.enable`)
+- Neovim ≥ 0.12 (`vim.lsp.config`, `vim.lsp.enable`, `nvim-treesitter` `main` branch)
+- `tree-sitter-cli` ≥ 0.26.1, **not** from npm (`cargo install tree-sitter-cli --locked` or a release binary)
 - `git`, `curl`, `unzip` — plugin clone, tree-sitter parsers, Mason
 - `make` + C compiler — builds `telescope-fzf-native`
 - `ripgrep` — Telescope search
@@ -25,6 +26,11 @@ sudo dnf install neovim git curl unzip make gcc ripgrep nodejs npm python3 xclip
 brew install neovim git curl ripgrep node python xclip
 ```
 
+`tree-sitter-cli` is not packaged at a usable version on Ubuntu 24.04
+(`0.20.8`); install it with `cargo install tree-sitter-cli --version 0.26.13
+--locked` (rustc ≥ 1.84) or grab a prebuilt binary from the tree-sitter
+releases page. Anything ≥ 0.26.1 works with Neovim 0.12.
+
 ## Install
 
 ```sh
@@ -36,7 +42,8 @@ nvim
 First launch installs everything and can take several minutes:
 
 1. `lazy.nvim` clones plugins (versions pinned in `lazy-lock.json`).
-2. `nvim-treesitter` compiles the configured parsers.
+2. `nvim-treesitter` (`main` branch) downloads and compiles the configured
+   parsers with `tree-sitter-cli`.
 3. `mason` installs LSP servers and formatters: `tsc`, `vtsls`, `tailwindcss`, `gopls`, `lua_ls`, `pyright`, `ruff`, `biome`, `clangd`, `dockerls`, `docker_language_server`, `docker_compose_language_service`, `emmet_language_server`, `bashls`, plus `stylua`, `gofumpt`, `golines`, `clang-format`, `prettier`, `sql-formatter`, `nginx-config-formatter`.
 
 Restart Neovim when `:Lazy` and `:Mason` show no pending work.
